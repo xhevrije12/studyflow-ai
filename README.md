@@ -122,3 +122,35 @@ StudyFlow AI demonstrates practical front-end development skills through a real 
 - Add calendar sync
 - Add PDF note export
 - Add collaborative study groups
+
+## Professor Side Extension
+
+This branch adds the first structure for the professor side of StudyFlow AI.
+
+Planned professor features:
+
+- Teacher Dashboard
+- Create Quiz page
+- Quiz Results page
+- Create Dictation page
+- Dictation Results page
+- Public Quiz link page for students
+- Public Dictation link page for students
+- Firebase service placeholders for the next phase
+- TypeScript models for quizzes, dictations and submissions
+
+Planned Firebase collections:
+
+- `quizzes`
+- `quizSubmissions`
+- `dictations`
+- `dictationSubmissions`
+
+Next development steps:
+
+1. Connect Firebase Authentication for professor login.
+2. Connect Cloud Firestore for quizzes and submissions.
+3. Add manual quiz creation and result saving.
+4. Add shareable quiz links.
+5. Add dictation audio upload/recording.
+6. Add AI quiz generation and AI dictation checking.
