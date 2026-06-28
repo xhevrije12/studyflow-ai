@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import type { ReactNode } from 'react';
 import {
   BookOpen,
   GraduationCap,
@@ -8,56 +9,47 @@ import {
   BarChart3,
   ClipboardList,
   FileAudio,
-  Sparkles,
-  ArrowRight
+  ArrowRight,
 } from 'lucide-react';
 
 export const LandingPage = () => {
   return (
     <div className="min-h-screen bg-slate-950 text-white">
       {/* Navbar */}
-      <nav className="border-b border-white/10 bg-slate-950/80 px-6 py-5 backdrop-blur">
+      <nav className="border-b border-white/10 bg-slate-950/80 px-6 py-6 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-center">
-          <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-lg font-black text-white shadow-lg">
-              SF
-            </div>
-            <div className="text-center">
-              <h1 className="text-2xl font-black tracking-tight">StudyFlow AI</h1>
-              <p className="text-xs font-medium text-slate-400">
-                Smart learning & AI assessment platform
-              </p>
-            </div>
+          <div className="text-center">
+            <h1 className="text-4xl font-black tracking-tight text-white md:text-5xl">
+              StudyFlow AI
+            </h1>
+            <p className="mt-2 text-sm font-semibold text-slate-400 md:text-base">
+              Smart learning & AI assessment platform
+            </p>
           </div>
         </div>
       </nav>
 
       {/* Hero */}
-      <main className="mx-auto max-w-7xl px-6 py-14">
-        <div className="mb-12 text-center">
-          <div className="mx-auto mb-5 flex w-fit items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-4 py-2 text-sm font-semibold text-indigo-200">
-            <Sparkles size={16} />
-            Platformë inteligjente për nxënës dhe profesorë
-          </div>
-
+      <main className="mx-auto max-w-[1600px] px-8 py-10">
+        <div className="mb-10 text-center">
           <h2 className="mx-auto max-w-4xl text-4xl font-black leading-tight md:text-6xl">
             Mëso më lehtë, vlerësohu më shpejt me AI
           </h2>
 
-          <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-slate-300">
-            StudyFlow AI ndihmon nxënësit të organizojnë mësimin, ndërsa profesorëve
-            u mundëson krijimin e kuizeve dhe diktimeve me AI, me rezultate automatike.
+          <p className="mx-auto mt-5 max-w-3xl text-lg font-semibold leading-8 text-slate-300 md:text-xl">
+            Platformë inteligjente për nxënës dhe profesorë
           </p>
         </div>
 
         {/* Two role cards */}
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-10 md:grid-cols-2">
           {/* Student Card */}
           <section className="group rounded-[2rem] border border-white/10 bg-white/[0.06] p-8 shadow-2xl transition hover:-translate-y-1 hover:bg-white/[0.09]">
             <div className="mb-6 flex items-center justify-between">
               <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-indigo-600 shadow-lg">
                 <BookOpen size={32} />
               </div>
+
               <span className="rounded-full bg-indigo-500/15 px-4 py-2 text-sm font-bold text-indigo-200">
                 Student / Nxënës
               </span>
@@ -70,7 +62,7 @@ export const LandingPage = () => {
               mësimin, detyrat, shënimet dhe kohën e fokusit pa pasur nevojë për login.
             </p>
 
-            <div className="mt-7 space-y-4">
+            <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Feature icon={<Timer size={18} />} text="Përdor Pomodoro për fokus gjatë mësimit" />
               <Feature icon={<FileText size={18} />} text="Shkruan notes dhe organizon detyrat" />
               <Feature icon={<BarChart3 size={18} />} text="Sheh progresin dhe analytics personale" />
@@ -92,6 +84,7 @@ export const LandingPage = () => {
               <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-600 shadow-lg">
                 <GraduationCap size={34} />
               </div>
+
               <span className="rounded-full bg-emerald-500/15 px-4 py-2 text-sm font-bold text-emerald-200">
                 Profesor
               </span>
@@ -104,7 +97,7 @@ export const LandingPage = () => {
               të shohë rezultatet e nxënësve automatikisht në dashboard.
             </p>
 
-            <div className="mt-7 space-y-4">
+            <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Feature icon={<ClipboardList size={18} />} text="Krijon kuize manualisht ose me AI" />
               <Feature icon={<FileAudio size={18} />} text="Krijon diktime me audio ose zë të regjistruar" />
               <Feature icon={<BarChart3 size={18} />} text="Sheh pikët, përqindjet dhe gabimet" />
@@ -112,7 +105,7 @@ export const LandingPage = () => {
             </div>
 
             <Link
-              to="/teacher"
+              to="/teacher-login"
               className="mt-8 flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-4 text-base font-black text-white shadow-lg transition hover:bg-emerald-700"
             >
               Kyçu si Profesor
@@ -120,25 +113,21 @@ export const LandingPage = () => {
             </Link>
           </section>
         </div>
-
-        {/* Bottom note */}
-        <div className="mt-12 rounded-3xl border border-white/10 bg-white/[0.04] p-6 text-center">
-          <p className="text-slate-300">
-            Studenti nuk ka nevojë për login në versionin e parë. Profesori më vonë do të kyçet me Firebase për të ruajtur kuizet, diktimet dhe rezultatet.
-          </p>
-        </div>
       </main>
     </div>
   );
 };
 
-const Feature = ({ icon, text }: { icon: React.ReactNode; text: string }) => {
+const Feature = ({ icon, text }: { icon: ReactNode; text: string }) => {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-slate-200">
-      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white">
+    <div className="flex min-h-[62px] items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-slate-200">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white">
         {icon}
       </div>
-      <span className="text-sm font-semibold">{text}</span>
+
+      <span className="whitespace-nowrap text-[13px] font-semibold leading-5">
+        {text}
+      </span>
     </div>
   );
 };

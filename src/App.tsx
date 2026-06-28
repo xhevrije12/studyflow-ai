@@ -9,8 +9,13 @@ import { Settings } from './pages/Settings';
 import { StudyPlanner } from './pages/StudyPlanner';
 import { Subjects } from './pages/Subjects';
 import { Tasks } from './pages/Tasks';
+
+import { TeacherLogin } from './pages/auth/TeacherLogin';
+import { TeacherRegister } from './pages/auth/TeacherRegister';
+
 import { PublicDictationPage } from './pages/public/PublicDictationPage';
 import { PublicQuizPage } from './pages/public/PublicQuizPage';
+
 import { CreateDictation } from './pages/teacher/CreateDictation';
 import { CreateQuiz } from './pages/teacher/CreateQuiz';
 import { DictationResults } from './pages/teacher/DictationResults';
@@ -20,6 +25,10 @@ import { TeacherDashboard } from './pages/teacher/TeacherDashboard';
 const AppRoutes = () => (
   <Routes>
     <Route path="/" element={<LandingPage />} />
+
+    <Route path="/teacher-login" element={<TeacherLogin />} />
+    <Route path="/teacher-register" element={<TeacherRegister />} />
+
     <Route path="/dashboard" element={<Dashboard />} />
     <Route path="/subjects" element={<Subjects />} />
     <Route path="/planner" element={<StudyPlanner />} />
@@ -47,6 +56,8 @@ export default function App() {
 
   const isPublicPage =
     location.pathname === '/' ||
+    location.pathname === '/teacher-login' ||
+    location.pathname === '/teacher-register' ||
     location.pathname.startsWith('/quiz/') ||
     location.pathname.startsWith('/dictation/');
 
